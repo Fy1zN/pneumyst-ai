@@ -64,7 +64,7 @@ function DeleteDialog({ caseName, busy, error, onCancel, onConfirm }: {
         aria-describedby="delete-text"
         className="flex w-full max-w-[30rem] flex-col gap-4 rounded-[18px] border border-line bg-white p-8 shadow-[0_24px_60px_rgb(10_51_26_/_0.2)]"
       >
-              <h2 id="delete-title" className="font-serif text-2xl text-brand-green italic">
+        <h2 id="delete-title" className="font-serif text-2xl text-brand-green italic">
           Delete {caseName}?
         </h2>
         <p id="delete-text" className="text-sm text-muted">
@@ -86,7 +86,7 @@ function DeleteDialog({ caseName, busy, error, onCancel, onConfirm }: {
             type="button"
             onClick={onConfirm}
             disabled={busy}
-                       className="label rounded-lg bg-brand-green px-5 py-3 font-bold text-white transition hover:bg-brand-green-deep disabled:opacity-60"
+            className="label rounded-lg bg-brand-green px-5 py-3 font-bold text-white transition hover:bg-brand-green-deep disabled:opacity-60"
           >
             {busy ? "Deleting…" : "Delete scan"}
           </button>
@@ -131,11 +131,11 @@ export function DetailsTab({ analysis }: { analysis: Analysis }) {
     setDeleteError(null);
     try {
       await api<void>(`/analyses/${analysis.id}`, { method: "DELETE" });
-      router.replace("/scan");
+      router.replace("/history");
     } catch (error) {
       setDeleting(false);
       if (error instanceof ApiError && error.status === 404) {
-        router.replace("/scan");
+        router.replace("/history");
         return;
       }
       setDeleteError(
@@ -256,7 +256,7 @@ export function DetailsTab({ analysis }: { analysis: Analysis }) {
             setDeleteError(null);
             setConfirming(true);
           }}
-                   className="label rounded-lg border border-line bg-white py-3 font-bold text-brand-green-deep transition hover:bg-brand-mint"
+          className="label rounded-lg border border-line bg-white py-3 font-bold text-brand-green-deep transition hover:bg-brand-mint"
         >
           Delete this scan
         </button>

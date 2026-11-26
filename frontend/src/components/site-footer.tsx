@@ -16,7 +16,7 @@ function GitHubIcon() {
 function LinkedInIcon() {
   return (
     <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
-      <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.5 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7v7.44h-4.56v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49v6.71H7.72V8z" />
+      <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.5 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7v7.44h-4.56v-6.6c0-1.570-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49v6.71H7.72V8z" />
     </svg>
   );
 }
@@ -29,7 +29,7 @@ const iconLink =
 export function SiteFooter() {
   return (
     <footer className="mt-auto bg-brand-green text-white">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-7 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-[66rem] flex-col items-start gap-6 px-9 py-7 md:flex-row md:items-center md:justify-between">
         <Logo tone="light" />
         <nav aria-label="Footer" className="flex items-center gap-7">
           <Link href="/#privacy" className={textLink}>Privacy</Link>
