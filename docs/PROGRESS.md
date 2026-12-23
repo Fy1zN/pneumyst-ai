@@ -2,7 +2,7 @@
 
 Working notes for continuing the project in a new session. The [README](../README.md) is the public description and holds the full results; this file records **where things are, how we work, and why decisions were made**.
 
-_Last updated: 12 Nov 2026 · `main` at frontend step F4b plus the browser X-ray check. **The v1 ML work and the backend are complete; the frontend is being built in steps (F1 to F4 done).**_
+_Last updated: 17 Dec 2026 · `main` at frontend step F5. **The v1 ML work, the backend and the frontend pages are complete; next are the PDF restyle, CI and deployment.**_
 
 ---
 
@@ -35,8 +35,9 @@ _Last updated: 12 Nov 2026 · `main` at frontend step F4b plus the browser X-ray
 | Frontend F4a: results page (scan list, X-ray viewer, findings by band, Report tab, downloads) | ✅ done, run live on a real scan | `frontend/src/components/results/`, `frontend/src/lib/format.ts` |
 | Frontend F4b: Ask and Details tabs, delete scan, phone viewer | ✅ done, run live (Ask with Gemini, delete) | `frontend/src/components/results/ask-tab.tsx`, `details-tab.tsx` |
 | Frontend: chest X-ray check in the browser before upload | ✅ done, browser-tested on 98 images | `frontend/src/lib/xray-check.ts`, `frontend/src/components/scan/scan-form.tsx` |
-| **Frontend F5: landing, history, 404, phone checks** | ⏳ **next** | `frontend/src/app/` |
-| Frontend F5, deploy | ⬜ not started | — |
+| Frontend F5: landing, history, 404, phone checks | ✅ done, browser-tested on the pushed code | `frontend/src/app/page.tsx`, `frontend/src/components/history/`, `frontend/src/app/not-found.tsx` |
+| **B1 PDF restyle, B2 audit PDF** | ⏳ **next** | `backend/app/reporting/` |
+| CI (C1), final docs (C2), deploy (D1 to D3) | ⬜ not started | — |
 
 ## 2. Environment
 
@@ -289,6 +290,13 @@ The design lives in Figma and is exported to [`docs/design/`](design/README.md) 
 - Limits: greyscale photos of other things and X-rays of other body parts still pass, and the API accepts any image when called directly. The real-X-ray sample is small, so the limits still need checking on the original datasets.
 - `typecheck`, `lint` and `build` clean on the pushed code.
 
+### Step F5 results
+- Landing page from the design: hero, stats strip, four steps under "How it works", the 15 findings (with the note that Hernia is not banded), four safeguards under "Built to be careful" (the nav's Privacy link lands here), and a closing call to action. The temporary home badges (backend health and token check) are removed, with `health-badge.tsx`, `account-check.tsx` and `coming-soon.tsx`.
+- History page: eight scans per page with the page number in the URL, likely and possible chips, Complete or Partial, an Open link, cards instead of a table on phones, and empty, loading, error and past-the-last-page states. Deleting a scan now returns to History.
+- 404 page with links home and to History.
+- At the user's request, the landing page, History and footer use the nav bar's width, so text lines up with the nav logo, and the hero has the page colour behind the lung artwork so its white background no longer shows as a pale oval.
+- Checked on the pushed code (fresh `npm install`): `build`, `typecheck` and `lint` clean; 20 browser checks against a test backend: heading and footer within 1 px of the nav logo at 390, 1280, 1536 and 1920 px, the heading on two lines from 1280 px, no sideways scroll, the Privacy jump below the nav, History rows, chips and paging, the 404 status, phone cards. `npm ci` still rejects the lockfile (fix in C1).
+
 ### Plan
 1. ✅ **F1:** Next.js setup, theme and fonts, glass nav and phone menu, footer, typed API client, backend health check.
 2. ✅ **F2:** Clerk sign-in and register styled like the design; the API client sends the session token; `AUTH_MODE=clerk` locally.
@@ -296,4 +304,7 @@ The design lives in Figma and is exported to [`docs/design/`](design/README.md) 
 4. ✅ **F4a:** Results: scan list, X-ray viewer (side by side and overlay), findings by band, Report tab, PDF and audit downloads.
 5. ✅ **F4b:** Ask and Details tabs, phone layout of the results page, Delete this scan.
 6. ✅ **X-ray check:** reject screenshots, documents and colour photos in the browser before upload.
-7. ⏳ **F5:** Landing and History pages, phone layouts, final checks; then deploy.
+7. ✅ **F5:** Landing and History pages, 404, phone layouts.
+8. ⏳ **B1, B2:** PDF report in the new design; printable audit record as a PDF.
+9. ⬜ **C1, C2:** CI on GitHub Actions; final docs and screenshots.
+10. ⬜ **D1 to D3:** deployment (Vercel, backend host, hosted MySQL, R2, a separate Clerk production app).

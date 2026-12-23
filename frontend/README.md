@@ -30,7 +30,10 @@ Open `http://localhost:3000`.
 |---|---|
 | `src/app/globals.css` | Colour and font tokens from the design, the `label` and `glass-active` styles |
 | `src/app/layout.tsx` | Fonts, glass nav and footer around every page |
+| `src/app/page.tsx` | Landing page; `#how-it-works` and `#privacy` are its sections |
+| `src/app/not-found.tsx` | 404 page |
 | `src/components/` | Nav, footer, logo and shared parts |
+| `src/components/history/` | Scan history table, eight per page, page number in the URL |
 | `src/proxy.ts` | Clerk check before every page; `/scan`, `/history` and `/results` need sign-in |
 | `src/lib/api.ts` | The one place that calls the backend; errors become `ApiError` with the backend's `error_code` |
 | `src/lib/use-api.ts` | `useApi()`: `apiFetch` with the signed-in user's Clerk token; `useDownload()` saves protected files (PDF, audit record) |
